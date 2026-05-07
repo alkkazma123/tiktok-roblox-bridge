@@ -30,7 +30,14 @@ app.post("/connect", async (req, res) => {
             });
         }
 
-        const tiktok = new WebcastPushConnection(username);
+        const tiktok = new WebcastPushConnection(username, {
+
+    processInitialData: false,
+    enableExtendedGiftInfo: true,
+
+    sessionId: process.env.SESSION_ID
+
+});
 
         await tiktok.connect();
 
